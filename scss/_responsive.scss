@@ -1,0 +1,427 @@
+// Mobile-first responsive styles
+// Breakpoints: Mobile (< 768px), Tablet (768px - 1024px), Desktop (> 1024px)
+
+@use 'custom' as *;
+@use 'components/mixins' as *;
+
+// General responsive utilities
+.container {
+  @media (max-width: 767px) {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+.row {
+  @media (max-width: 767px) {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+.display-3 {
+  @media (max-width: 767px) {
+    font-size: 2.5rem;
+  }
+}
+
+.lead {
+  @media (max-width: 767px) {
+    font-size: 1.1rem;
+  }
+}
+
+.fw-bold {
+  @media (max-width: 767px) {
+    font-size: 1.8rem;
+  }
+}
+
+// Navigation responsive behavior
+.menu {
+  // Mobile base styles (< 768px)
+  .navbar-collapse {
+    position: fixed;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to right, rgba($primary, 0.95), rgba($secondary, 0.95));
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 1029;
+
+    &.show {
+      transform: translateX(0);
+    }
+
+    .navbar-nav {
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem 0;
+
+      .nav-item {
+        margin: 0.5rem 0;
+      }
+    }
+
+    .btn-rounded {
+      margin-top: 1rem;
+      margin-left: 0;
+    }
+  }
+
+  .navbar-toggler {
+    display: block; // Show hamburger on mobile
+  }
+
+  .navbar-nav {
+    display: none; // Hide nav on mobile, shown in collapse
+  }
+}
+
+// Tablet styles (768px - 1024px)
+@media (min-width: 768px) {
+  .menu {
+    .navbar-collapse {
+      position: static;
+      transform: none;
+      background: transparent;
+      transition: none;
+
+      .navbar-nav {
+        flex-direction: row;
+        align-items: center;
+        padding: 0;
+
+        .nav-item {
+          margin: 0;
+          padding: 0 0.7rem;
+
+          .nav-link {
+            padding: 0.5rem 0.7rem;
+          }
+        }
+      }
+
+      .btn-rounded {
+        margin-top: 0;
+        margin-left: 1rem;
+      }
+    }
+
+    .navbar-toggler {
+      display: none; // Hide hamburger on tablet and desktop
+    }
+
+    .navbar-nav {
+      display: flex; // Show nav on tablet and desktop
+    }
+  }
+
+  .hero {
+    .hero-content {
+      .hero-heading {
+        font-size: 3rem; // Larger on tablet
+      }
+
+      .hero-ctas {
+        flex-direction: row; // Horizontal on tablet
+        align-items: center;
+      }
+    }
+  }
+
+  // Services section responsive
+  .services {
+    .row {
+      .col-lg-6 {
+        margin-bottom: 2rem;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    .services__content,
+    .services__pic {
+      text-align: center;
+    }
+  }
+
+  // Portfolio section responsive
+  .portfolio {
+    .row {
+      .col-lg-4 {
+        margin-bottom: 2rem;
+      }
+    }
+  }
+
+  // Campanies section responsive
+  .campanies {
+    .row {
+      .col-md-4 {
+        margin-bottom: 1.5rem;
+      }
+    }
+  }
+
+  // Testimonials section responsive
+  .testimonials {
+    .carousel-inner {
+      .carousel-item {
+        .testimonials__card {
+          padding: 2rem;
+        }
+
+        .testimonials__picture {
+          margin-bottom: 1rem;
+
+          img {
+            width: 80px;
+            height: 80px;
+          }
+        }
+
+        .testimonials__name {
+          h3 {
+            font-size: 1.2rem;
+          }
+
+          p {
+            font-size: 0.9rem;
+          }
+        }
+      }
+    }
+  }
+
+  // Footer responsive
+  .footer {
+    .row {
+      .col-md-4 {
+        margin-bottom: 2rem;
+      }
+    }
+
+    .footer-sm {
+      .row {
+        .col-lg-5,
+        .col-lg-7 {
+          text-align: center;
+        }
+      }
+    }
+
+    .container.mt-5 {
+      .row {
+        .col-12 {
+          margin-bottom: 2rem;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+      }
+    }
+  }
+
+  // About section responsive
+  .about {
+    .row {
+      .col-md-12 {
+        text-align: center;
+      }
+    }
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr); // 2 columns on tablet
+    gap: 2rem;
+    padding: 4rem 2rem;
+  }
+
+  .stat-card {
+    padding: 2.5rem 2rem;
+
+    .counter {
+      font-size: 3.5rem;
+    }
+
+    .stat-title {
+      font-size: 1.1rem;
+    }
+  }
+
+  .btn-rounded {
+    display: inline-block; // Inline on tablet
+  }
+
+  .btn-cta-primary,
+  .btn-cta-secondary {
+    padding: 0.875rem 2.5rem; // Slightly larger on tablet
+  }
+}
+
+// Desktop styles (> 1024px)
+@media (min-width: 1024px) {
+  .menu {
+    .navbar-nav {
+      .nav-item {
+        .nav-link {
+          font-size: 1.1rem; // Larger font on desktop
+        }
+      }
+    }
+  }
+
+  .hero {
+    .hero-content {
+      .hero-heading {
+        font-size: 3.5rem; // Even larger on desktop
+      }
+    }
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr); // 3 columns on desktop
+    gap: 2.5rem;
+    padding: 4rem 0;
+  }
+
+  .stat-card {
+    padding: 3rem 2.5rem; // More padding on desktop
+
+    .counter {
+      font-size: 4rem; // Larger counter
+    }
+
+    .stat-title {
+      font-size: 1.2rem; // Larger title
+    }
+  }
+
+  .btn-rounded {
+    padding: 1rem 5rem 1rem 1.5rem; // Larger padding
+
+    span {
+      width: 3rem;
+      height: 3rem;
+
+      i {
+        font-size: 1.2rem;
+        line-height: 3rem;
+      }
+    }
+  }
+
+  .btn-cta-primary,
+  .btn-cta-secondary {
+    padding: 1rem 3rem; // Larger on desktop
+    font-size: 1.1rem;
+  }
+
+  // Services section desktop
+  .services {
+    .row {
+      .col-lg-6 {
+        margin-bottom: 0;
+      }
+    }
+
+    .services__content {
+      text-align: left;
+    }
+
+    .services__pic {
+      text-align: right;
+    }
+  }
+
+  // Portfolio section desktop
+  .portfolio {
+    .row {
+      .col-lg-4 {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  // Campanies section desktop
+  .campanies {
+    .row {
+      .col-md-4 {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  // Testimonials section desktop
+  .testimonials {
+    .carousel-inner {
+      .carousel-item {
+        .testimonials__card {
+          padding: 3rem;
+        }
+
+        .testimonials__picture {
+          margin-bottom: 1.5rem;
+
+          img {
+            width: 100px;
+            height: 100px;
+          }
+        }
+
+        .testimonials__name {
+          h3 {
+            font-size: 1.4rem;
+          }
+
+          p {
+            font-size: 1rem;
+          }
+        }
+      }
+    }
+  }
+
+  // Footer desktop
+  .footer {
+    .row {
+      .col-md-4 {
+        margin-bottom: 0;
+      }
+    }
+
+    .footer-sm {
+      .row {
+        .col-lg-5 {
+          text-align: left;
+        }
+
+        .col-lg-7 {
+          text-align: right;
+        }
+      }
+    }
+
+    .container.mt-5 {
+      .row {
+        .col-12 {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+
+  // About section desktop
+  .about {
+    .row {
+      .col-md-12 {
+        text-align: left;
+      }
+    }
+  }
+}

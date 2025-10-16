@@ -2,654 +2,785 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Her-Droid</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/fontawesome.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
-    <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Her-Droid provides expert mobile and web development, UI/UX design services to create technology solutions that drive business growth.">
+    <meta name="keywords" content="mobile development, web development, UI/UX design, software engineering, app development, Indonesia">
+    <meta name="author" content="Russi Hersiano">
+    <meta name="robots" content="index, follow">
+    <title>Her-Droid - Mobile & Web Development, UI/UX Design Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        * { font-family: 'Inter', sans-serif; }
+
+        :root {
+            --primary-color: #7c3aed;
+            --secondary-color: #06b6d4;
+            --accent-color: #f59e0b;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border-color: #e5e7eb;
+            --bg-light: #f9fafb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .tech-tag {
+            display: inline-block;
+            background-color: #f3f4f6;
+            color: #4b5563;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s ease;
+        }
+
+        .tech-tag:hover {
+            background-color: #e5e7eb;
+            transform: translateY(-1px);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in:nth-child(3) { animation-delay: 0.3s; }
+        .fade-in:nth-child(4) { animation-delay: 0.4s; }
+        .fade-in:nth-child(5) { animation-delay: 0.5s; }
+        .fade-in:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Glass morphism effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Card hover effects */
+        .service-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Trust section styling */
+        .trust-section {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(to bottom, #ffffff, #f8fafc);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1.125rem;
+            font-weight: 500;
+            color: var(--text-light);
+            letter-spacing: 0.025em;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-description {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2.5rem;
+            align-items: center;
+            justify-items: center;
+        }
+        
+        .company-logo {
+            height: 4rem;
+            width: auto;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .company-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            padding-top: 4rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .companies-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 2rem;
+            }
+            
+            .company-logo {
+                height: 3rem;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+        
+        /* Portfolio grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        /* Hero section improvements */
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        /* Button improvements */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Navigation improvements */
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#06b6d4',
+                        dark: '#0f172a',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-<!-- ////////////////////////////////////////////////////////////////////////////////////////
-                               START SECTION 1 - THE NAVBAR SECTION  
-/////////////////////////////////////////////////////////////////////////////////////////////-->
-<nav class="navbar navbar-expand-lg navbar-dark menu shadow fixed-top">
-    <div class="container">
-      <a class="navbar-brand" href="">
-        <img src="images/logo.png" alt="logo image">
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
-          <li class="nav-item"><a class="nav-link" href="#portfolio">portfolio</a></li>
-          </li>
-        </ul>
-        <a href="https://wa.me/+6282258">
-          <button type="button" class="rounded-pill btn-rounded">
-           Mulai konsultasi
-            <span>
-              <i class="fas fa-phone-alt"></i>
-            </span>
-          </button>
-        </a>
-      </div>
-    </div>
-  </nav>
+<body class="bg-white">
 
-<!-- /////////////////////////////////////////////////////////////////////////////////////////////////
-                            START SECTION 2 - THE INTRO SECTION  
-/////////////////////////////////////////////////////////////////////////////////////////////////////-->
-
-<section id="home" class="intro-section">
-  <div class="container">
-    <div class="row align-items-center text-white">
-      <!-- START THE CONTENT FOR THE INTRO  -->
-      <div class="col-md-6 intros text-start">
-        <h1 class="display-2">
-          <span class="display-2--intro">Hey!, I'm HerDroid</span>
-          <span class="display-2--description lh-base">
-            Software Engineer
-          </span>
-        </h1>
-        <button type="button" class="rounded-pill btn-rounded">Get in Touch
-          <span><i class="fas fa-arrow-right"></i></span>
-        </button>
-      </div>
-      <!-- START THE CONTENT FOR THE VIDEO -->
-      <div class="col-md-6 intros text-end">
-        <div class="video-box">
-          <img src="images/arts/intro-section-illustration.png"  class="img-fluid">
-          <a href="#" class="glightbox position-absolute top-50 start-50 translate-middle">
-            <span>
-              <i class="fas fa-play-circle"></i>
-            </span>
-            <span class="border-animation border-animation--border-1"></span>
-            <span class="border-animation border-animation--border-2"></span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#ffffff" fill-opacity="1" d="M0,160L48,176C96,192,192,224,288,208C384,192,480,128,576,133.3C672,139,768,213,864,202.7C960,192,1056,96,1152,74.7C1248,53,1344,107,1392,133.3L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
-</section>
-
-<!-- //////////////////////////////////////////////////////////////////////////////////////////////
-                             START SECTION 3 - THE CAMPANIES SECTION  
-////////////////////////////////////////////////////////////////////////////////////////////////////-->
-
-  <section id="campanies" class="campanies">
-    <div class="container">
-      <div class="row text-center" >
-        <h4 class="fw-bold lead mb-3">Trusted by companies like</h4>
-        <div class="heading-line mb-5"></div>
-      </div>
-    </div>
-    <!-- START THE CAMPANIES CONTENT  -->
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-md-4 col-lg-2">
-          <div class="campanies__logo-box shadow-sm hover">
-            <img src="images/campanies/company-1.png" alt="Campany 1 logo" title="Campany 1 Logo" class="img-fluid">
-          </div>
-        </div>
-        <div class="col-md-4 col-lg-2">
-          <div class="campanies__logo-box shadow-sm">
-            <img src="images/campanies/company-2.jpeg" alt="Campany 2 logo" title="Campany 2 Logo" class="img-fluid">
-          </div>
-        </div>
-        <div class="col-md-4 col-lg-2">
-          <div class="campanies__logo-box shadow-sm">
-            <img src="images/campanies/company-3.jpeg" alt="Campany 3 logo" title="Campany 3 Logo" class="img-fluid">
-          </div>
-        </div>
-        <div class="col-md-4 col-lg-2">
-          <div class="campanies__logo-box shadow-sm">
-            <img src="images/campanies/company-4.png" alt="Campany 4 logo" title="Campany 4 Logo" class="img-fluid">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-<!-- //////////////////////////////////////////////////////////////////////////////////////////////
-                         START SECTION 4 - THE SERVICES  
-///////////////////////////////////////////////////////////////////////////////////////////////////-->
-<section id="services" class="services">
-  <div class="container">
-    <div class="row text-center">
-      <h1 class="display-3 fw-bold">Our Services</h1>
-      <div class="heading-line mb-1"></div>
-    </div>
-  <!-- START THE DESCRIPTION CONTENT  -->
-    <div class="row pt-2 pb-2 mt-0 mb-3">
-      <div class="col-md-6 border-right">
-        <div class="bg-white p-3">
-          <h2 class="fw-bold text-capitalize text-center">
-            Our Services Range From Initial Design To Deployment Anywhere Anytime
-          </h2>
-        </div>
-      </div>
-      <div class="col-md-6">
-        <div class="bg-white p-4 text-start">
-          <p class="fw-light">
-            <div
-            class="translate-bottom-75 opacity-animation transition-150 transition-delay-1300"
-          >
-            <p>
-              HerDroid provides solutions and insight based on your business problem. 
-              Our technology is here to help you achieve your business goal.
-              We listen to your problem.
-            </p>
-          </div>
-          <div
-            class="translate-bottom-75 opacity-animation transition-150 transition-delay-1600"
-          >
-            <ul class="list-item">
-              <li>
-                Improving Product Quality To Stimulate
-                Company Credibility
-              </li>
-              <li>
-                Making Innovations, And Breakthroughs In The Field Of Technology.
-              </li>
-              <li>
-                Running the Company's Operational Activities With
-                Efficiency Principle.
-              </li>
-              <li>
-                Effective, Innovative, And Accountability In The Context
-                Improving Company Professionalism.
-              </li>
-            </ul>
-          </div>
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- START THE CONTENT FOR THE SERVICES  -->
-  <div class="container">
-    <!-- START THE MARKETING CONTENT  -->
-    <div class="row">
-      <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 services mt-4">
-        <div class="services__content">
-          <div class="icon d-block fas fa-mobile"></div>
-          <h3 class="display-3--title mt-1">Mobile Development</h3>
-          <p class="lh-lg">
-            We develop your mobile apps not only as a tool of storage, organizing documents, 
-            and updating your data real time. Our mobile apps will further help you to get
-             insights to make important business decision.
-          </p>
-        </div>
-      </div>
-      <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 services mt-4 text-end">
-        <div class="services__pic">
-          <img src="images/services/service-1.png" alt="marketing illustration" class="img-fluid">
-        </div>
-      </div>
-    </div>
-    <!-- START THE WEB DEVELOPMENT CONTENT  -->
-    <div class="row">
-      <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 services mt-4 text-start">
-        <div class="services__pic">
-          <img src="images/services/service-3.png" alt="web development illustration" class="img-fluid">
-        </div>
-      </div>
-      <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 services mt-4">
-        <div class="services__content">
-          <div class="icon d-block fas fa-code"></div>
-          <h3 class="display-3--title mt-1">Web Development</h3>
-          <p class="lh-lg">
-            Website development is more than just marketing. 
-            But it's also about analysis, data collection and improvement.
-          </p>
-        </div>
-      </div>
-    </div>
-    <!-- START THE CLOUD HOSTING CONTENT  -->
-    <div class="row">
-      <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 services mt-4">
-        <div class="services__content">
-          <h3 class="display-3--title mt-1">UI/UX Design</h3>
-          <p class="lh-lg">
-            digital product innovation designs in the form of applications and web that we have built.
-          </p>
-        </div>
-      </div>
-      <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 services mt-4 text-end">
-        <div class="services__pic">
-          <img src="images/services/service-2.png" alt="cloud hosting illustration" class="img-fluid">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ////////////////////////////////////////////////////////////////////////////////////////////////
-                               START SECTION 5 - THE TESTIMONIALS  
-/////////////////////////////////////////////////////////////////////////////////////////////////////-->
-<section id="testimonials" class="testimonials">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#fff" fill-opacity="1" d="M0,96L48,128C96,160,192,224,288,213.3C384,203,480,117,576,117.3C672,117,768,203,864,202.7C960,203,1056,117,1152,117.3C1248,117,1344,203,1392,245.3L1440,288L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>
-  <div class="container">
-    <div class="row text-center text-white">
-      <h1 class="display-3 fw-bold">Testimonials</h1>
-      <hr style="width: 100px; height: 3px; " class="mx-auto">
-      <p class="lead pt-1">what our clients are saying</p>
-    </div>
-
-    <!-- START THE CAROUSEL CONTENT  -->
-    <div class="row align-items-center">
-      <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-inner">
-          <!-- CAROUSEL ITEM 1 -->
-          <div class="carousel-item active">
-            <!-- testimonials card  -->
-            <div class="testimonials__card">
-              <p class="lh-lg">
-                <i class="fas fa-quote-left"></i>
-                Great work! We had a challenging design completed it successfully. Also, he is very
-                responsive. Overall, I am happy with the outcome.
-                <i class="fas fa-quote-right"></i>
-                <div class="ratings p-1">
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
+<!-- Header -->
+<header id="header" class="fixed top-0 w-full bg-white/95 backdrop-blur-sm border-b border-gray-100 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center">
+                    <i class="fa-solid fa-mobile-screen-button text-white text-lg"></i>
                 </div>
-              </p>
+                <span class="text-2xl font-bold text-dark">HerDroid</span>
             </div>
-            <!-- client picture  -->
-            <div class="testimonials__picture">
-              <img src="images/testimonials/client-1.jpeg" alt="client-1 picture" class="rounded-circle img-fluid">
+
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#services" class="nav-link text-gray-600 hover:text-primary transition-colors">Services</a>
+                <a href="#portfolio" class="nav-link text-gray-600 hover:text-primary transition-colors">Portfolio</a>
+                <a href="#hero" class="nav-link text-gray-600 hover:text-primary transition-colors">About</a>
+                <a href="#footer" class="nav-link text-gray-600 hover:text-primary transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300">
+                    Mulai Konsultasi
+                </button>
+                <button class="md:hidden text-gray-700" id="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
             </div>
-            <!-- client name & role  -->
-            <div class="testimonials__name">
-              <h3>Bobby Ardian</h3>
-              <p class="fw-light">CEO & founder Azisten.com</p>
-            </div>
-          </div>     
-          <!-- CAROUSEL ITEM 2 -->
-          <div class="carousel-item">
-            <!-- testimonials card  -->
-            <div class="testimonials__card">
-              <p class="lh-lg">
-                <i class="fas fa-quote-left"></i>
-                First, the application is really good, beyond my expectations.
-                starting from the appearance of the interface to how it works
-                the app, all good. keep the design also simple and
-                no hassle. the features that are made are also good, just all of them
-                nicessss
-                <i class="fas fa-quote-right"></i>
-                <div class="ratings p-1">
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                </div>
-              </p>
-            </div>
-            <!-- client picture  -->
-            <div class="testimonials__picture">
-              <img src="images/testimonials/client-2.png" alt="client-2 picture" class="rounded-circle img-fluid">
-            </div>
-            <!-- client name & role  -->
-            <div class="testimonials__name">
-              <h3>Sheila</h3>
-              <p class="fw-light">QA Engineer</p>
-            </div>
-          </div>     
-          <!-- CAROUSEL ITEM 3 -->
-          <div class="carousel-item">
-            <!-- testimonials card  -->
-            <div class="testimonials__card">
-              <p class="lh-lg">
-                <i class="fas fa-quote-left"></i>
-                The tools are good times, beyond my expectations. starting from
-                the display of the arrangement of the tools to how the tools work, everything
-                good. then the design is also simple and not complicated. which features
-                well made too, just all good
-                <i class="fas fa-quote-right"></i>
-                <div class="ratings p-1">
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                </div>
-              </p>
-            </div>
-            <!-- client picture  -->
-            <div class="testimonials__picture">
-              <img src="images/testimonials/client-3.png" alt="client-3 picture" class="rounded-circle img-fluid">
-            </div>
-            <!-- client name & role  -->
-            <div class="testimonials__name">
-              <h3>Irmala</h3>
-              <p class="fw-light">College Student</p>
-            </div>
-          </div>      
         </div>
-        <div class="text-center">
-          <button class="btn btn-outline-light fas fa-long-arrow-alt-left" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
-        </button>
-        <button class="btn btn-outline-light fas fa-long-arrow-alt-right" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
-        </button>
-        </div>
-      </div>
     </div>
-  </div>
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#fff" fill-opacity="1" d="M0,96L48,128C96,160,192,224,288,213.3C384,203,480,117,576,117.3C672,117,768,203,864,202.7C960,203,1056,117,1152,117.3C1248,117,1344,203,1392,245.3L1440,288L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div class="md:hidden fixed inset-0 bg-black bg-opacity-50 z-40 hidden" id="mobile-menu-overlay"></div>
+<!-- Mobile Menu -->
+<div class="md:hidden fixed top-0 left-0 h-full w-64 bg-white shadow-lg transform -translate-x-full transition-transform duration-300 ease-in-out z-50" id="mobile-menu">
+    <div class="flex justify-between items-center p-4 border-b">
+        <span class="text-lg font-semibold">Menu</span>
+        <button id="mobile-menu-close" class="text-gray-700">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <ul class="p-4 space-y-2">
+        <li><a href="#services" class="block text-gray-700 hover:text-primary py-2">Services</a></li>
+        <li><a href="#portfolio" class="block text-gray-700 hover:text-primary py-2">Portfolio</a></li>
+        <li><a href="#hero" class="block text-gray-700 hover:text-primary py-2">About</a></li>
+        <li><a href="#footer" class="block text-gray-700 hover:text-primary py-2">Contact</a></li>
+        <li><a href="https://wa.me/+6282258" class="block bg-gradient-to-r from-primary to-secondary text-white px-4 py-2 rounded-lg mt-4 text-center">Mulai Konsultasi</a></li>
+    </ul>
+</div>
+
+<!-- Hero Section -->
+<section id="hero" class="pt-24 pb-20 bg-gradient-to-br from-light via-white to-blue-50 h-[700px] flex items-center">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-flex items-center bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
+                    <i class="fa-solid fa-sparkles mr-2"></i>
+                    Digital Innovation Partner
+                </div>
+
+                <h1 class="text-5xl lg:text-6xl font-bold text-dark mb-6 leading-tight">
+                    Transform Your
+                    <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Business</span>
+                    With Cutting-Edge Apps
+                </h1>
+
+                <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                    HerDroid provides solutions and insights based on your business problems. Our technology helps you achieve your business goals through innovative mobile and web applications.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button class="bg-gradient-to-r from-primary to-secondary text-white px-8 py-4 rounded-lg font-semibold text-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <i class="fa-solid fa-rocket mr-2"></i>
+                        Start Your Project
+                    </button>
+                    <button class="border-2 border-gray-200 text-gray-700 px-8 py-4 rounded-lg font-semibold text-lg hover:border-primary hover:text-primary transition-all duration-300">
+                        <i class="fa-solid fa-play mr-2"></i>
+                        View Portfolio
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-3xl blur-3xl"></div>
+                <img class="relative w-full h-96 object-cover rounded-3xl shadow-2xl" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/72b6ce6191-29387d21a8bdf84b7a22.png" alt="modern mobile app development workspace with multiple devices showing sleek app interfaces, clean tech aesthetic" />
+            </div>
+        </div>
+    </div>
 </section>
 
-<!-- /////////////////////////////////////////////////////////////////////////////////////////////////
-                       START SECTION 6 - THE FAQ 
-//////////////////////////////////////////////////////////////////////////////////////////////////////-->
+<!-- Trust Bar -->
+<!-- <section id="trust-bar" class="py-16 bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6">
+        <p class="text-center text-gray-500 mb-8 font-medium">Trusted by innovative companies</p>
+        <div class="flex items-center justify-center space-x-12 opacity-60">
+            <img src="images/campanies/company-1.png" alt="Company logo" class="h-8 w-auto" />
+            <img src="images/campanies/company-2.jpeg" alt="Company logo" class="h-8 w-auto" />
+            <img src="images/campanies/company-3.jpeg" alt="Company logo" class="h-8 w-auto" />
+            <img src="images/campanies/company-4.png" alt="Company logo" class="h-8 w-auto" />
+            <img src="images/campanies/company-5.webp" alt="Company logo" class="h-8 w-auto" />
+            <img src="images/campanies/company-6.png" alt="Company logo" class="h-8 w-auto" />
+            <img src="images/campanies/company-7.webp" alt="Company logo" class="h-8 w-auto" />
+            <img src="images/campanies/company-8.webp" alt="Company logo" class="h-8 w-auto" />
+        </div>
+    </div> -->
 
+    <section class="trust-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Trusted by Industry Leaders</p>
+                <h2 class="section-title">Join 10+ companies that trust our solutions</h2>
+                <p class="section-description">
+                    We partner with innovative organizations worldwide to deliver exceptional results and drive digital transformation.
+                </p>
+            </div>
+            
+            <div class="companies-grid">
+                <img src="images/campanies/company-1.png" alt="Company logo" class="company-logo" />
+                <img src="images/campanies/company-2.jpeg" alt="Company logo" class="company-logo" />
+                <img src="images/campanies/company-3.jpeg" alt="Company logo" class="company-logo" />
+                <img src="images/campanies/company-4.png" alt="Company logo" class="company-logo" />
+                <img src="images/campanies/company-5.webp" alt="Company logo" class="company-logo" />
+                <img src="images/campanies/company-6.png" alt="Company logo" class="company-logo" />
+                <img src="images/campanies/company-7.webp" alt="Company logo" class="company-logo" />
+            </div>
+        </div>
+    </section>
+<!-- Stats Section -->
+<section id="stats" class="stats py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-dark mb-4">Our Achievements</h2>
+            <p class="text-xl text-gray-600">Numbers that speak for themselves</p>
+        </div>
 
-<!-- ///////////////////////////////////////////////////////////////////////////////////////////////////
-                              START SECTION 7 - THE PORTFOLIO  
-//////////////////////////////////////////////////////////////////////////////////////////////////////-->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 text-center group animate-on-scroll">
+                <div class="counter text-5xl font-bold text-primary mb-4" data-target="30" data-suffix="+">30</div>
+                <h3 class="text-xl font-semibold text-dark">Projects Completed</h3>
+            </div>
 
-<section id="portfolio" class="portfolio">
-  <div class="container">
-    <div class="row text-center mt-5">
-      <h1 class="display-3 fw-bold text-capitalize">Latest work</h1>
-      <div class="heading-line"></div>
-      <p class="lead">
-        My project portofolio 
-      </p>
+            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 text-center group animate-on-scroll">
+                <div class="counter text-5xl font-bold text-secondary mb-4" data-target="5" data-suffix="+">5</div>
+                <h3 class="text-xl font-semibold text-dark">Years Experience</h3>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 text-center group animate-on-scroll">
+                <div class="counter text-5xl font-bold text-accent mb-4" data-target="89" data-suffix="%">90%</div>
+                <h3 class="text-xl font-semibold text-dark">Client Satisfaction</h3>
+            </div>
+        </div>
     </div>
-    <!-- FILTER BUTTONS  -->
-    <div class="row mt-5 mb-4 g-3 text-center">
-      <div class="col-md-12">
-        <button class="btn btn-outline-primary" type="button">All</button>
-        <button class="btn btn-outline-primary" type="button">Mobile</button>
-        <button class="btn btn-outline-primary" type="button">Website</button>
-        <button class="btn btn-outline-primary" type="button">UI/UX Design</button>
-      </div>
-    </div>
-
-    <!-- START THE PORTFOLIO ITEMS  -->
-    <div class="row">
-      <div class="col-lg-4 col-md-6">
-        <div class="portfolio-box shadow">
-          <img src="images/portfolio/portfolio-1.png" alt="portfolio 1 image" title="portfolio 1 picture" class="img-fluid">
-          <div class="portfolio-info">
-            <div class="caption">
-              <h4>Medikuy Apps</h4>
-              <p><a href="https://www.figma.com/file/ouOd4uob7o0KPEzu3O3jPg/Alodokter-Fp-Kelompok-1-team-library?t=xVPzn6TJXAPsPWGu-0">Mobile</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="portfolio-box shadow">
-          <img src="images/portfolio/portfolio-2.png" alt="portfolio 2 image" title="portfolio 2 picture" class="img-fluid">
-          <div class="portfolio-info">
-            <div class="caption">
-              <h4>Bemp Apps</h4>
-              <p><a href="https://github.com/Her-Droid/Bemp_Polmed">Mobile</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="portfolio-box shadow">
-          <img src="images/portfolio/portfolio-3.png" alt="portfolio 3 image" title="portfolio 3 picture" class="img-fluid">
-          <div class="portfolio-info">
-            <div class="caption">
-              <h4>Bemp Admin</h4>
-              <p><a href="https://github.com/Her-Droid/Bemp_Polmed">Mobile</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="portfolio-box shadow">
-          <img src="images/portfolio/portfolio-4.png" alt="portfolio 4 image" title="portfolio 4 picture" class="img-fluid">
-          <div class="portfolio-info">
-            <div class="caption">
-              <h4>Go Hospital By Columbia Asia</h4>
-              <p><a href="https://github.com/Her-Droid/Go_Hospital">Mobile</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="portfolio-box shadow">
-          <img src="images/portfolio/portfolio-5.png" alt="portfolio 5 image" title="portfolio 5 picture" class="img-fluid">
-          <div class="portfolio-info">
-            <div class="caption">
-              <h4>Tes Koran App</h4>
-              <p>Mobile</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="portfolio-box shadow">
-          <img src="images/portfolio/portfolio-6.png" alt="portfolio 6 image" title="portfolio 6 picture" class="img-fluid">
-          <div class="portfolio-info">
-            <div class="caption">
-              <h4>Azisten.com</h4>
-              <p><a href="https://Azisten.com">Website</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="portfolio-box shadow">
-          <img src="images/portfolio/portfolio-7.png" alt="portfolio 7 image" title="portfolio 7 picture" class="img-fluid">
-          <div class="portfolio-info">
-            <div class="caption">
-              <h4>H! Doctor</h4>
-              <p>Mobile</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="portfolio-box shadow">
-          <img src="images/portfolio/portfolio-8.png" alt="portfolio 8 image" title="portfolio 8 picture" class="img-fluid">
-          <div class="portfolio-info">
-            <div class="caption">
-              <h4>RRI Gedung App</h4>
-              <p>Mobile</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="portfolio-box shadow">
-          <img src="images/portfolio/portfolio-9.png" alt="portfolio 9 image" title="portfolio 9 picture" class="img-fluid">
-          <div class="portfolio-info">
-            <div class="caption">
-              <h4>Employee Management</h4>
-              <p><a href="">UI/UX Design</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="portfolio-box shadow">
-          <img src="images/portfolio/portfolio-10.png" alt="portfolio 9 image" title="portfolio 9 picture" class="img-fluid">
-          <div class="portfolio-info">
-            <div class="caption">
-              <h4>LAPANANAM.AI</h4>
-              <p><a href="">UI/UX Design</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="portfolio-box shadow">
-          <img src="images/portfolio/portfolio-11.png" alt="portfolio 9 image" title="portfolio 9 picture" class="img-fluid">
-          <div class="portfolio-info">
-            <div class="caption">
-              <h4>BRYTE PRASETYA MULYA</h4>
-              <p><a href="">Mobile </a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+</section>
 </section>
 
 
-<!-- ///////////////////////////////////////////////////////////////////////////////////////////
-                           START SECTION 9 - THE FOOTER  
-///////////////////////////////////////////////////////////////////////////////////////////////-->
-<footer class="footer">
-  <div class="container">
-    <div class="row">
-      <!-- CONTENT FOR THE MOBILE NUMBER  -->
-      <div class="col-md-4 col-lg-4 contact-box pt-1 d-md-block d-lg-flex d-flex">
-        <div class="contact-box__icon">
-          <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-phone-call" viewBox="0 0 24 24" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-            <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
-            <path d="M15 7a2 2 0 0 1 2 2" />
-            <path d="M15 3a6 6 0 0 1 6 6" />
-          </svg>
+<!-- Services Section -->
+<section id="services" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-dark mb-4">Our Services Range From Initial Design To Deployment</h2>
+            <p class="text-xl text-gray-600">Anywhere, Anytime</p>
         </div>
-        <div class="contact-box__info">
-          <a href="#" class="contact-box__info--title>+6282258821877</a>
-          <p class="contact-box__info--subtitle">  Mon-Fri 9am-6pm</p>
-        </div>
-      </div>  
-      <!-- CONTENT FOR EMAIL  -->
-      <div class="col-md-4 col-lg-4 contact-box pt-1 d-md-block d-lg-flex d-flex">
-        <div class="contact-box__icon">
-          <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-mail-opened" viewBox="0 0 24 24" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-            <polyline points="3 9 12 15 21 9 12 3 3 9" />
-            <path d="M21 9v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" />
-            <line x1="3" y1="19" x2="9" y2="13" />
-            <line x1="15" y1="13" x2="21" y2="19" />
-          </svg>
-        </div>
-        <div class="contact-box__info">
-          <a href="#" class="contact-box__info--title">russihersiano38@gmail.com</a>
-          <p class="contact-box__info--subtitle">Online support</p>
-        </div>
-      </div>
-      <!-- CONTENT FOR LOCATION  -->
-      <div class="col-md-4 col-lg-4 contact-box pt-1 d-md-block d-lg-flex d-flex">
-        <div class="contact-box__icon">
-          <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-map-2" viewBox="0 0 24 24" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-            <line x1="18" y1="6" x2="18" y2="6.01" />
-            <path d="M18 13l-3.5 -5a4 4 0 1 1 7 0l-3.5 5" />
-            <polyline points="10.5 4.75 9 4 3 7 3 20 9 17 15 20 21 17 21 15" />
-            <line x1="9" y1="4" x2="9" y2="17" />
-            <line x1="15" y1="15" x2="15" y2="20" />
-          </svg>
-        </div>
-        <div class="contact-box__info">
-          <a href="#" class="contact-box__info--title">North Jakarta, Indonesia</a>
-          <p class="contact-box__info--subtitle">Pluit, DKI Jakarta</p>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- START THE SOCIAL MEDIA CONTENT  -->
-  <div class="footer-sm" style="background-color: #212121;">
-    <div class="container">
-      <div class="row py-4 text-center text-white">
-        <div class="col-lg-5 col-md-6 mb-4 mb-md-0">
-          connect with us on social media
-        </div>
-        <div class="col-lg-7 col-md-6">
-          <a href="#"><i class="fab fa-facebook"></i></a>
-          <a href="#"><i class="fab fa-twitter"></i></a>
-          <a href="#"><i class="fab fa-github"></i></a>
-          <a href="#"><i class="fab fa-linkedin"></i></a>
-          <a href="#"><i class="fab fa-instagram"></i></a>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Mobile Apps Developer -->
+            <div class="service-card bg-white p-8 rounded-2xl shadow-lg group fade-in">
+                <div class="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-mobile-screen-button text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark mb-4">Mobile Apps Developer</h3>
+                <p class="text-gray-600 leading-relaxed mb-4">We develop mobile apps that serve as powerful business tools for data organization, real-time updates, and strategic insights for important business decisions.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tech-tag">Flutter</span>
+                    <span class="tech-tag">Java</span>
+                    <span class="tech-tag">Swift</span>
+                </div>
+            </div>
 
-  <!-- START THE CONTENT FOR THE CAMPANY INFO -->
-  <div class="container mt-5">
-    <div class="row text-white justify-content-center mt-3 pb-3">
-      <div class="col-12 col-sm-6 col-lg-6 mx-auto">
-        <h5 class="text-capitalize fw-bold">Her-Droid</h5>
-        <hr class="bg-white d-inline-block mb-4" style="width: 60px; height: 2px;">
-        <p class="lh-lg">
-          We provide the key solution to your needs.</p>
-      </div>
-      <div class="col-12 col-sm-6 col-lg-2 mb-4 mx-auto">
-        <h5 class="text-capitalize fw-bold">Products</h5>
-        <hr class="bg-white d-inline-block mb-4" style="width: 60px; height: 2px;">
-        <ul class="list-inline campany-list">
-          <li><a href="#">Mobile Apps</a></li>
-          <li><a href="#">Web Apps</a></li>
-          <li><a href="#">UI/UX Design</a></li>
-         
-        </ul>
-      </div>
-      <div class="col-12 col-sm-6 col-lg-2 mb-4 mx-auto">
-        <h5 class="text-capitalize fw-bold">contact</h5>
-        <hr class="bg-white d-inline-block mb-4" style="width: 60px; height: 2px;">
-        <ul class="list-inline campany-list">
-          <li><a href="#">russihersiano67@gmail.coml</a></li>
-          
-        </ul>
-      </div>
-    </div>
-  </div>
+            <!-- Fullstack Developer -->
+            <div class="service-card bg-white p-8 rounded-2xl shadow-lg group fade-in">
+                <div class="w-16 h-16 bg-gradient-to-r from-secondary to-accent rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-globe text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark mb-4">Fullstack Developer</h3>
+                <p class="text-gray-600 leading-relaxed mb-4">Website development beyond marketing - focused on analysis, data collection, and innovative digital product designs that drive business growth.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tech-tag">Next.js</span>
+                    <span class="tech-tag">React.js</span>
+                    <span class="tech-tag">Node.js</span>
+                </div>
+            </div>
 
-  <!-- START THE COPYRIGHT INFO  -->
-  <div class="footer-bottom pt-5 pb-5">
-    <div class="container">
-      <div class="row text-center text-white">
-        <div class="col-12">
-          <div class="footer-bottom__copyright">
-            &COPY; Copyright 2021 <a href="#">PT. Duta Salwa Sinergy</a> | Created by <a href="github.com/Her-Droid" target="_blank">Russi Hersiano</a><br><br>
+            <!-- UI/UX Designer -->
+            <div class="service-card bg-white p-8 rounded-2xl shadow-lg group fade-in">
+                <div class="w-16 h-16 bg-gradient-to-r from-accent to-primary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-palette text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark mb-4">UI/UX Designer</h3>
+                <p class="text-gray-600 leading-relaxed mb-4">Creating intuitive and engaging user experiences that bridge the gap between functionality and beautiful design for optimal user satisfaction.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tech-tag">Figma</span>
+                    <span class="tech-tag">UX Pilot</span>
+                </div>
+            </div>
 
-            Distributed by <a href="github.com/Her-Droid" target="_blank">Her-Droid</a>
-          </div>
+            <!-- AI Engineer -->
+            <div class="service-card bg-white p-8 rounded-2xl shadow-lg group fade-in">
+                <div class="w-16 h-16 bg-gradient-to-r from-primary to-accent rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-robot text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark mb-4">AI Engineer</h3>
+                <p class="text-gray-600 leading-relaxed mb-4">Building intelligent systems and machine learning models that solve complex problems and automate decision-making processes.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">PyTorch</span>
+                    <span class="tech-tag">TensorFlow</span>
+                </div>
+            </div>
+
+            <!-- Backend Designer -->
+            <div class="service-card bg-white p-8 rounded-2xl shadow-lg group fade-in">
+                <div class="w-16 h-16 bg-gradient-to-r from-secondary to-primary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-server text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark mb-4">Backend Designer</h3>
+                <p class="text-gray-600 leading-relaxed mb-4">Designing robust server architectures and APIs that power modern applications with scalability, security, and performance.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Java</span>
+                </div>
+            </div>
+
+            <!-- DevOps Engineer -->
+            <div class="service-card bg-white p-8 rounded-2xl shadow-lg group fade-in">
+                <div class="w-16 h-16 bg-gradient-to-r from-accent to-secondary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-cloud text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark mb-4">DevOps Engineer</h3>
+                <p class="text-gray-600 leading-relaxed mb-4">Streamlining development and deployment processes with CI/CD pipelines, containerization, and cloud infrastructure management.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">Kubernetes</span>
+                    <span class="tech-tag">AWS</span>
+                </div>
+            </div>
         </div>
-      </div>
     </div>
-  </div>
+</section>
+
+<!-- Services Section -->
+<!-- <section id="services" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-dark mb-4">Our Services Range From Initial Design To Deployment</h2>
+            <p class="text-xl text-gray-600">Anywhere, Anytime</p>
+        </div> -->
+
+        <!-- <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group fade-in">
+                <div class="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-mobile-screen-button text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark mb-4">Mobile Apps</h3>
+                <p class="text-gray-600 leading-relaxed">We develop mobile apps that serve as powerful business tools for data organization, real-time updates, and strategic insights for important business decisions.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group fade-in">
+                <div class="w-16 h-16 bg-gradient-to-r from-secondary to-accent rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-globe text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark mb-4">Web Development</h3>
+                <p class="text-gray-600 leading-relaxed">Website development beyond marketing - focused on analysis, data collection, and innovative digital product designs that drive business growth.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group fade-in">
+                <div class="w-16 h-16 bg-gradient-to-r from-accent to-primary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-palette text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark mb-4">UI/UX Design</h3>
+                <p class="text-gray-600 leading-relaxed">Creating intuitive and engaging user experiences that bridge the gap between functionality and beautiful design for optimal user satisfaction.</p>
+            </div>
+        </div> -->
+<!-- 
+    </div>
+</section> -->
+
+<!-- Portfolio Section -->
+<section id="portfolio" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-dark mb-4">Latest Work</h2>
+            <p class="text-xl text-gray-600 mb-8">My project portfolio</p>
+
+            <div class="flex justify-center space-x-4">
+                <button class="px-6 py-2 bg-primary text-white rounded-lg font-medium">All</button>
+                <button class="px-6 py-2 text-gray-600 hover:text-primary transition-colors">Mobile</button>
+                <button class="px-6 py-2 text-gray-600 hover:text-primary transition-colors">Web</button>
+                <button class="px-6 py-2 text-gray-600 hover:text-primary transition-colors">UI/UX</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl mb-4">
+                    <img class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" src="images/portfolio/portfolio-1.png" alt="Medikuy Apps" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <h3 class="text-xl font-bold text-dark mb-2">MEDIKUY APPS</h3>
+                <p class="text-gray-600">Mobile App</p>
+            </div>
+
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl mb-4">
+                    <img class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" src="images/portfolio/portfolio-2.png" alt="Bemp Apps" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <h3 class="text-xl font-bold text-dark mb-2">BEMP APPS</h3>
+                <p class="text-gray-600">Mobile App</p>
+            </div>
+
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl mb-4">
+                    <img class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" src="images/portfolio/portfolio-3.png" alt="Bemp Admin" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <h3 class="text-xl font-bold text-dark mb-2">BEMP ADMIN</h3>
+                <p class="text-gray-600">Web App</p>
+            </div>
+
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl mb-4">
+                    <img class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" src="images/portfolio/portfolio-4.png" alt="Portfolio 4" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <h3 class="text-xl font-bold text-dark mb-2">PORTFOLIO 4</h3>
+                <p class="text-gray-600">Mobile App</p>
+            </div>
+
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl mb-4">
+                    <img class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" src="images/portfolio/portfolio-5.png" alt="Portfolio 5" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <h3 class="text-xl font-bold text-dark mb-2">PORTFOLIO 5</h3>
+                <p class="text-gray-600">Web App</p>
+            </div>
+
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl mb-4">
+                    <img class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" src="images/portfolio/portfolio-6.png" alt="Portfolio 6" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <h3 class="text-xl font-bold text-dark mb-2">PORTFOLIO 6</h3>
+                <p class="text-gray-600">UI/UX Design</p>
+            </div>
+
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl mb-4">
+                    <img class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" src="images/portfolio/portfolio-7.png" alt="Portfolio 7" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <h3 class="text-xl font-bold text-dark mb-2">PORTFOLIO 7</h3>
+                <p class="text-gray-600">Mobile App</p>
+            </div>
+
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl mb-4">
+                    <img class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" src="images/portfolio/portfolio-8.png" alt="Portfolio 8" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <h3 class="text-xl font-bold text-dark mb-2">PORTFOLIO 8</h3>
+                <p class="text-gray-600">Web App</p>
+            </div>
+
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl mb-4">
+                    <img class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" src="images/portfolio/portfolio-9.png" alt="Portfolio 9" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <h3 class="text-xl font-bold text-dark mb-2">PORTFOLIO 9</h3>
+                <p class="text-gray-600">UI/UX Design</p>
+            </div>
+
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl mb-4">
+                    <img class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" src="images/portfolio/portfolio-10.png" alt="Portfolio 10" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <h3 class="text-xl font-bold text-dark mb-2">PORTFOLIO 10</h3>
+                <p class="text-gray-600">Mobile App</p>
+            </div>
+
+            <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-2xl mb-4">
+                    <img class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" src="images/portfolio/portfolio-11.png" alt="Portfolio 11" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <h3 class="text-xl font-bold text-dark mb-2">PORTFOLIO 11</h3>
+                <p class="text-gray-600">Web App</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonial Section -->
+<section id="testimonial" class="py-20 bg-gradient-to-r from-primary to-secondary">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+        <div class="text-6xl text-white/20 mb-4">
+            <i class="fa-solid fa-quote-left"></i>
+        </div>
+        <blockquote class="text-2xl text-white font-medium mb-8 leading-relaxed">
+            "Great work! We had a challenging design and they completed it successfully. Also, very responsive throughout the process. Overall, I am happy with the outcome."
+        </blockquote>
+        <div class="flex items-center justify-center space-x-4">
+            <img src="images/testimonials/client-1.jpeg" alt="Bobby Ardian" class="w-12 h-12 rounded-full border-2 border-white">
+            <div class="text-left">
+                <p class="text-white font-semibold">Bobby Ardian</p>
+                <p class="text-white/80">CEO & founder Azisten.com</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="footer" class="bg-dark text-white py-16">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center space-x-2 mb-6">
+                    <div class="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-mobile-screen-button text-white text-lg"></i>
+                    </div>
+                    <span class="text-2xl font-bold">HerDroid</span>
+                </div>
+                <p class="text-gray-300 mb-6 leading-relaxed">
+                    Transforming businesses through innovative mobile and web applications. We listen to your problems and provide technology solutions that drive growth.
+                </p>
+                <div class="flex space-x-4">
+                    <span class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary transition-colors cursor-pointer">
+                        <i class="fab fa-facebook-f"></i>
+                    </span>
+                    <span class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary transition-colors cursor-pointer">
+                        <i class="fab fa-twitter"></i>
+                    </span>
+                    <span class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary transition-colors cursor-pointer">
+                        <i class="fab fa-github"></i>
+                    </span>
+                    <span class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary transition-colors cursor-pointer">
+                        <i class="fab fa-linkedin-in"></i>
+                    </span>
+                    <span class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary transition-colors cursor-pointer">
+                        <i class="fab fa-instagram"></i>
+                    </span>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Services</h3>
+                <ul class="space-y-2 text-gray-300">
+                    <li><span class="hover:text-white transition-colors cursor-pointer">Mobile Apps</span></li>
+                    <li><span class="hover:text-white transition-colors cursor-pointer">Web Apps</span></li>
+                    <li><span class="hover:text-white transition-colors cursor-pointer">UI/UX Design</span></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                <div class="space-y-3 text-gray-300">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-phone w-4"></i>
+                        <span>+6282258821877</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-envelope w-4"></i>
+                        <span>russihersiano38@gmail.com</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-location-dot w-4"></i>
+                        <span>North Jakarta, Indonesia</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-clock w-4"></i>
+                        <span>Mon-Fri 9am-6pm</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
+            <p>&copy; 2021 PT. Javaman Digieco International | Created by <a href="https://github.com/Her-Droid" class="text-primary hover:text-secondary">Russi Hersiano</a></p>
+            <p>Distributed by <a href="https://github.com/Her-Droid" class="text-primary hover:text-secondary">Her-Droid</a></p>
+        </div>
+    </div>
 </footer>
 
-<!-- BACK TO TOP BUTTON  -->
-<a href="#" class="shadow btn-primary rounded-circle back-to-top">
-  <i class="fas fa-chevron-up"></i>
-</a>
+<!-- Back to Top Button -->
+<button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white p-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300 hover:bg-secondary z-50">
+    <i class="fas fa-arrow-up"></i>
+</button>
+    </div>
+</footer>
 
+<script type="module" src="assets/js/main.js"></script>
 
-
-   
-    <script src="assets/vendors/js/glightbox.min.js"></script>
-
-    <script type="text/javascript">
-      const lightbox = GLightbox({
-        'touchNavigation': true,
-        'href': '',
-        'type': 'video',
-        'source': 'youtube', //vimeo, youtube or local
-        'width': 900,
-        'autoPlayVideos': 'true',
-});
-    
-    </script>
-     <script src="assets/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

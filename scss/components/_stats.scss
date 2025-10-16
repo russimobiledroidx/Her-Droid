@@ -1,0 +1,109 @@
+// Stats Section Styles
+// Responsive grid layout for stat cards
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 4rem 0;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+  }
+}
+
+// Individual stat card styling
+.stat-card {
+  background: #ffffff;
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #f0f0f0;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  }
+
+  .counter {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+
+    // Placeholder for animated counter (JS will handle the counting animation)
+    // Animation triggers on scroll visibility
+    &.animate {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    &::after {
+      content: attr(data-suffix);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #7f8c8d;
+      position: absolute;
+      top: 0;
+      right: -0.5rem;
+    }
+  }
+
+  .stat-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #34495e;
+    line-height: 1.4;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  // Specific styles for each stat card
+  &:nth-child(1) .counter::after {
+    content: '+';
+  }
+
+  &:nth-child(2) .counter::after {
+    content: '+';
+  }
+
+  &:nth-child(3) .counter::after {
+    content: '%';
+  }
+}
+
+// Keyframe animation for fade in effect
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 480px) {
+  .stat-card {
+    padding: 2rem 1.5rem;
+
+    .counter {
+      font-size: 2.8rem;
+    }
+
+    .stat-title {
+      font-size: 1rem;
+    }
+  }
+}
